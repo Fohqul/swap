@@ -1,0 +1,5 @@
+posix/build
+windows/build
+*.o
+*.obj
+*.exe
