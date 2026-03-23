@@ -74,9 +74,8 @@ static char *get_absolute_path(const char *path, const struct stat *path_sb) {
 	xlstat(path_dir, &path_dir_sb);
 	if (path_sb->st_dev != path_dir_sb.st_dev ||
 	    path_sb->st_ino == path_dir_sb.st_ino)
-		// I can't think of an actual, tangible reason to
-		// disallow this, but allowing it *cannot*
-		// possibly be a good idea
+		// I can't think of an actual, tangible reason to disallow this,
+		// but allowing it *cannot* possibly be a good idea
 		except("Refusing to swap a mountpoint: %s\n", path);
 
 	char *resolved = malloc(PATH_MAX);
@@ -91,8 +90,8 @@ static char *get_absolute_path(const char *path, const struct stat *path_sb) {
 	char *path_base = basename(path_copy);
 	strncat(resolved, path_base, PATH_MAX - strlen(resolved) - 1);
 	free(path_copy);
-	// append trailing `/` so that comparing e.g. `/foo/bar`
-	// and `/foo/barbaz` does not lead to a false positive
+	// append trailing `/` so that comparing e.g. `/foo/bar` and
+	// `/foo/barbaz` does not lead to a false positive
 	add_trailing_slash(resolved);
 	return resolved;
 }
@@ -147,9 +146,9 @@ int main(int argc, char *argv[]) {
 
 	const size_t path1_length = strlen(path1_absolute),
 	             path2_length = strlen(path2_absolute);
-	// already checked that they aren't the same path - so
-	// if they're the same length but different paths they
-	// necessarily cannot be ancestor/descendant
+	// already checked that they aren't the same path - so if they're the
+	// same length but different paths they necessarily cannot be
+	// ancestor/descendant
 	if (path1_length != path2_length) {
 		// ugly! but I don't know any better way of doing this
 		size_t alleged_ancestor_length;
@@ -164,9 +163,8 @@ int main(int argc, char *argv[]) {
 			alleged_descendant = path2_absolute;
 		}
 
-		// a descendant's absolute path will always start with
-		// the ancestor's absolute path when there is a trailing
-		// `/` on both
+		// a descendant's absolute path will always start with the
+		// ancestor's absolute path when there is a trailing `/` on both
 		if (strncmp(alleged_ancestor, alleged_descendant,
 		            alleged_ancestor_length) == 0) {
 			fprintf(stderr,
