@@ -22,7 +22,13 @@
 #endif
 #endif
 
-#include "../../except.h"
+__attribute__((noreturn)) void except(const char *message, ...) {
+	va_list args;
+	va_start(args, message);
+	vfprintf(stderr, message, args);
+	va_end(args);
+	exit(EXIT_FAILURE);
+}
 
 static char *xstrdup(const char *s) {
 	char *copy = strdup(s);
