@@ -14,3 +14,9 @@ make install
 ### Windows
 
 God knows. Have fun figuring that one out!
+
+## Notes
+
+The functionality of both implementations is not completely identical. The POSIX implementation temporarily moves paths into a temporary directory whilst the swap is carried out, whereas the Windows implementation just renames them in-place. This is because, on POSIX, `rename` always overwrites the destination and there is no good way to check before renaming that the destination does not already exist. (A simple `if destination doesn't exist then rename source to destination` doesn't work because it doesn't account for TOCTOU between the if-check and actual rename.) However, Win32's `MoveFile` does not overwrite the destination.
+
+Additionally, the Windows implementation is currently the only one handling cancellation for slow swap operations (e.g. network shares and slow drives). This is still to-do on POSIX.
