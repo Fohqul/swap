@@ -218,6 +218,7 @@ int main(int argc, char *argv[]) {
 	{
 		// Writing to disk can be avoided when both paths are on the
 		// same device by simply renaming/moving
+		//
 		// I don't shell out to `mv` here because of the overhead from
 		// spawning a new process with `fork` and `execvp`
 		xrename(path2, path1);
@@ -225,6 +226,7 @@ int main(int argc, char *argv[]) {
 	} else {
 		// Since we're swapping cross-device in this case, we
 		// unfortunately can't avoid copying the data
+		//
 		// Shelling out to `mv` because it's a very mature and complete
 		// coreutil implementation, and I don't trust myself to
 		// reimplement copying correctly
