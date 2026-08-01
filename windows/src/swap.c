@@ -23,7 +23,7 @@ LPWSTR get_last_error_message(void) {
 	                       FORMAT_MESSAGE_FROM_SYSTEM,
 	                   0, code, 0, (LPTSTR)&message, 1, NULL) == 0)
 		except(
-		    "get_last_error_message: %d\n\tOriginal error code: %d\n",
+		    L"get_last_error_message: %d\n\tOriginal error code: %d\n",
 		    GetLastError(), code);
 
 	return message;
@@ -35,7 +35,7 @@ LPWSTR get_error_message(DWORD code) {
 	                       FORMAT_MESSAGE_FROM_SYSTEM,
 	                   0, code, 0, (LPTSTR)&message, 1, NULL) == 0)
 		except(
-		    "get_last_error_message: %d\n\tOriginal error code: %d\n",
+		    L"get_last_error_message: %d\n\tOriginal error code: %d\n",
 		    GetLastError(), code);
 
 	return message;
