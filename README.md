@@ -6,6 +6,8 @@ Swap (exchange) 2 files on a filesystem in-place. Implemented using native C API
 
 ### POSIX (macOS and Linux)
 
+You will need to have GNU Make along with a C23-capable compiler installed. This project defaults to Clang, but GCC is supported as well.
+
 ```sh
 cd posix
 make install
