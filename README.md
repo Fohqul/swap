@@ -13,7 +13,12 @@ make install
 
 ### Windows
 
-God knows. Have fun figuring that one out!
+You will need to have Visual Studio installed, in order that you can acquire the developer command prompt/PowerShell, which exposes the required `cl` command. Inside either of those, run:
+
+```powershell
+cd windows
+cl src\swap.c pathcch.lib shlwapi.lib
+```
 
 ## Notes
 
