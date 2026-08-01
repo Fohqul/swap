@@ -4,9 +4,9 @@
 #include <string.h>
 #include <wchar.h>
 
+#include <windows.h>
 #include <PathCch.h>
 #include <Shlwapi.h>
-#include <windows.h>
 
 __declspec(noreturn) void except(LPCWSTR message, ...) {
 	va_list args;

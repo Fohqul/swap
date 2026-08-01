@@ -2,3 +2,4 @@ BasedOnStyle: LLVM
 IndentWidth: 8
 UseTab: ForIndentation
 TabWidth: 8
+SortIncludes: false
